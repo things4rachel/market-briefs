@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibe Coding &amp; The Web Market — IMPACT Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1D2E;
+    --paper:#FFFFFF;
+    --cobalt:#1F5EFF;
+    --signal:#E8472B;
+    --amber:#F5A623;
+    --steel:#5C6B7C;
+    --hairline:#E3E8EE;
+    --tint:#F4F7FB;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Archivo',sans-serif;
+    font-variation-settings:'wdth' 92;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 28px;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- header ---------- */
+  header{border-bottom:3px solid var(--ink);padding:22px 0 18px;}
+  .masthead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;}
+  .masthead .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);}
+  .masthead .brand{font-weight:900;font-variation-settings:'wdth' 78;font-size:15px;letter-spacing:.06em;text-transform:uppercase;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 8px;}
+  .kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cobalt);margin-bottom:18px;}
+  h1{
+    font-weight:900;font-variation-settings:'wdth' 80;
+    font-size:clamp(38px,6vw,64px);
+    line-height:.98;letter-spacing:-.01em;text-transform:uppercase;
+    max-width:820px;
+  }
+  h1 .up{color:var(--cobalt);}
+  h1 .down{color:var(--signal);}
+  .hero p.dek{margin-top:20px;max-width:640px;font-size:17px;color:var(--steel);}
+  .hero p.dek strong{color:var(--ink);}
+
+  .fork{margin:34px 0 0;}
+  .fork svg{width:100%;height:auto;display:block;}
+
+  /* ---------- section chrome ---------- */
+  section{padding:52px 0;}
+  section + section{border-top:1px solid var(--hairline);}
+  .secline{display:flex;align-items:baseline;gap:14px;margin-bottom:28px;}
+  .secline .mark{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--cobalt);letter-spacing:.1em;}
+  .secline h2{font-weight:900;font-variation-settings:'wdth' 80;font-size:24px;text-transform:uppercase;letter-spacing:.01em;}
+  .secline .note{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--steel);margin-left:auto;text-align:right;}
+
+  /* ---------- scoreboard ---------- */
+  .board{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ink);border:1px solid var(--ink);}
+  .cell{background:var(--paper);padding:22px 18px 18px;}
+  .cell .num{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;}
+  .cell .num.blue{color:var(--cobalt);}
+  .cell .num.red{color:var(--signal);}
+  .cell .lbl{margin-top:10px;font-size:13px;color:var(--steel);line-height:1.4;}
+  .cell .lbl b{color:var(--ink);font-weight:700;}
+
+  /* ---------- gap bars ---------- */
+  .gapbars{display:flex;flex-direction:column;gap:22px;max-width:760px;}
+  .gbar .glabel{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;margin-bottom:8px;}
+  .gbar .glabel .pct{font-weight:600;}
+  .gtrack{height:26px;background:var(--tint);border:1px solid var(--hairline);position:relative;}
+  .gfill{height:100%;position:relative;}
+  .gfill.blue{background:var(--cobalt);}
+  .gfill.faint{background:repeating-linear-gradient(45deg,var(--cobalt),var(--cobalt) 4px,#7FA0FF 4px,#7FA0FF 8px);opacity:.85;}
+  .gapnote{margin-top:18px;font-size:15px;max-width:700px;}
+  .gapnote b{background:var(--ink);color:#fff;padding:1px 6px;}
+
+  /* ---------- ladder ---------- */
+  .ladder{display:flex;flex-direction:column;gap:14px;}
+  .rung{display:grid;grid-template-columns:190px 1fr 150px;gap:16px;align-items:center;}
+  .rung .who{font-weight:700;font-size:14px;line-height:1.25;}
+  .rung .who span{display:block;font-weight:400;font-size:12px;color:var(--steel);}
+  .rtrack{height:30px;background:var(--tint);border:1px solid var(--hairline);}
+  .rfill{height:100%;display:flex;align-items:center;padding-left:10px;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.04em;white-space:nowrap;}
+  .rfill.r1{width:6%;background:var(--signal);color:transparent;}
+  .rfill.r2{width:16%;background:#8896A8;}
+  .rfill.r3{width:32%;background:#3D5A80;}
+  .rfill.r4{width:100%;background:var(--cobalt);}
+  .rung .price{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;text-align:right;}
+  .rung.us .who,.rung.us .price{color:var(--cobalt);}
+  .ladder-note{margin-top:20px;font-size:15px;max-width:720px;}
+  .ladder-note b{color:var(--signal);}
+
+  /* ---------- tide ---------- */
+  .tide{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+  .tidechart .row{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+  .tidechart .yr{font-family:'IBM Plex Mono',monospace;font-size:12px;width:44px;color:var(--steel);}
+  .ttrack{flex:1;height:34px;background:var(--tint);border:1px solid var(--hairline);}
+  .tfill{height:100%;background:var(--ink);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;}
+  .tfill.y23{width:64%;}
+  .tfill.y26{width:78%;background:var(--signal);}
+  .tide .callout{border:3px solid var(--ink);padding:26px;}
+  .tide .callout .co-k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt);margin-bottom:10px;}
+  .tide .callout p{font-size:18px;font-weight:700;line-height:1.35;}
+  .tide .callout p em{font-style:normal;color:var(--cobalt);}
+
+  /* ---------- breeze block ---------- */
+  .breeze{background:var(--ink);color:#fff;padding:46px 40px;margin:0;}
+  .breeze .co-k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8AA6FF;margin-bottom:14px;}
+  .breeze h3{font-weight:900;font-variation-settings:'wdth' 80;font-size:clamp(24px,3.4vw,34px);line-height:1.1;text-transform:uppercase;max-width:760px;}
+  .breeze h3 span{color:#8AA6FF;}
+  .breeze p{margin-top:16px;font-size:15px;color:#B9C4D4;max-width:680px;}
+
+  /* ---------- play ---------- */
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .stage{border:1px solid var(--hairline);border-top:4px solid var(--cobalt);padding:22px 20px;background:var(--paper);}
+  .stage .st-k{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt);}
+  .stage h3{margin:10px 0 12px;font-weight:800;font-variation-settings:'wdth' 84;font-size:18px;line-height:1.2;}
+  .stage ul{list-style:none;}
+  .stage li{font-size:13.5px;color:var(--steel);padding-left:16px;position:relative;margin-bottom:9px;line-height:1.45;}
+  .stage li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;background:var(--cobalt);}
+  .stage li b{color:var(--ink);}
+
+  /* ---------- risks ---------- */
+  .risks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .risk{border-left:4px solid var(--amber);background:var(--tint);padding:18px 20px;}
+  .risk .rk{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:8px;}
+  .risk p{font-size:13.5px;color:var(--steel);line-height:1.45;}
+  .risk p b{color:var(--ink);}
+
+  /* ---------- footer ---------- */
+  footer{border-top:3px solid var(--ink);margin-top:10px;padding:22px 0 44px;}
+  footer p{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--steel);line-height:1.7;max-width:860px;}
+
+  @media (max-width:820px){
+    .board{grid-template-columns:repeat(2,1fr);}
+    .tide{grid-template-columns:1fr;}
+    .stages,.risks{grid-template-columns:1fr;}
+    .rung{grid-template-columns:1fr;gap:6px;}
+    .rung .price{text-align:left;}
+    .secline{flex-wrap:wrap;}
+    .secline .note{margin-left:0;text-align:left;width:100%;}
+  }
+  @media print{
+    section{padding:28px 0;}
+    .hero{padding:24px 0 4px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap masthead">
+    <div class="brand">IMPACT · Agency Services</div>
+    <div class="tag">Market Briefing · Aug 2026 · Vibe Coding &amp; Web</div>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div class="kicker">The headline</div>
+  <h1>Vibe coding is splitting the web market in two.<br><span class="down">Commodity is collapsing.</span> <span class="up">Strategy is holding.</span></h1>
+  <p class="dek">AI hasn't lowered prices for serious web work — it's <strong>widened the gap</strong> between cheap template sites and strategy-led builds. We're already on the right side of the split. The play is to arm our clients with AI, not fear it.</p>
+
+  <div class="fork">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diverging market chart: commodity tier pricing falling, strategic tier holding and rising">
+      <line x1="60" y1="40" x2="60" y2="250" stroke="#E3E8EE" stroke-width="1.5"/>
+      <line x1="60" y1="250" x2="860" y2="250" stroke="#E3E8EE" stroke-width="1.5"/>
+      <text x="60" y="278" font-family="IBM Plex Mono" font-size="12" fill="#5C6B7C">2024</text>
+      <text x="440" y="278" font-family="IBM Plex Mono" font-size="12" fill="#5C6B7C">2025</text>
+      <text x="820" y="278" font-family="IBM Plex Mono" font-size="12" fill="#5C6B7C">2026</text>
+      <text x="52" y="46" font-family="IBM Plex Mono" font-size="11" fill="#5C6B7C" text-anchor="end">PRICE</text>
+      <!-- shared origin -->
+      <circle cx="60" cy="145" r="6" fill="#0F1D2E"/>
+      <!-- strategic line: holds then rises -->
+      <path d="M 60 145 C 260 140, 480 138, 640 120 S 840 92, 852 88" fill="none" stroke="#1F5EFF" stroke-width="6" stroke-linecap="round"/>
+      <!-- commodity line: falls hard -->
+      <path d="M 60 145 C 240 165, 420 205, 580 228 S 820 246, 852 248" fill="none" stroke="#E8472B" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 0"/>
+      <!-- labels -->
+      <text x="628" y="78" font-family="Archivo" font-weight="800" font-size="17" fill="#1F5EFF">STRATEGY · INTEGRATION · TRAINING</text>
+      <text x="628" y="98" font-family="IBM Plex Mono" font-size="12" fill="#1F5EFF">$25k–$100k+ · rates holding, AI premiums appearing</text>
+      <text x="500" y="205" font-family="Archivo" font-weight="800" font-size="17" fill="#E8472B">TEMPLATE / AI-BUILDER SITES</text>
+      <text x="500" y="225" font-family="IBM Plex Mono" font-size="12" fill="#E8472B">racing to &lt;$1,500 · 8% of new launches &amp; rising</text>
+    </svg>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="secline">
+      <span class="mark">01</span>
+      <h2>Four numbers that frame everything</h2>
+    </div>
+    <div class="board">
+      <div class="cell">
+        <div class="num blue">84%</div>
+        <div class="lbl">of developers use or plan to use AI coding tools — <b>AI-assisted delivery is now table stakes</b> <span style="font-size:11px;">(Stack Overflow, 49k respondents)</span></div>
+      </div>
+      <div class="cell">
+        <div class="num">~15%</div>
+        <div class="lbl">actually vibe code <b>professionally</b> — prompt-only delivery is still a prototype method, not production</div>
+      </div>
+      <div class="cell">
+        <div class="num red">90%</div>
+        <div class="lbl">of audited vibe-coded repos contain <b>at least one security vulnerability</b> — most rated high or critical</div>
+      </div>
+      <div class="cell">
+        <div class="num red">45%</div>
+        <div class="lbl">of AI-generated code introduces a flaw when given the choice — <b>unchanged after a 2026 re-test</b> (Veracode)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="secline">
+      <span class="mark">02</span>
+      <h2>The adoption gap = our opening</h2>
+      <span class="note">everyone uses AI · almost no one ships with it alone</span>
+    </div>
+    <div class="gapbars">
+      <div class="gbar">
+        <div class="glabel"><span>Use AI tools in their workflow</span><span class="pct" style="color:var(--cobalt);">84%</span></div>
+        <div class="gtrack"><div class="gfill blue" style="width:84%;"></div></div>
+      </div>
+      <div class="gbar">
+        <div class="glabel"><span>Vibe code as part of professional work</span><span class="pct">~15%</span></div>
+        <div class="gtrack"><div class="gfill faint" style="width:15%;"></div></div>
+      </div>
+      <div class="gbar">
+        <div class="glabel"><span>New site launches from pure AI builders</span><span class="pct">~8%</span></div>
+        <div class="gtrack"><div class="gfill faint" style="width:8%;"></div></div>
+      </div>
+    </div>
+    <p class="gapnote">The gap between those bars is where clients get stuck: they can <b>generate</b> a site, but they can't make it secure, integrated, or maintainable. That gap is a service line, not a threat.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="secline">
+      <span class="mark">03</span>
+      <h2>Where pricing actually sits</h2>
+      <span class="note">marketing websites, 2026 US market</span>
+    </div>
+    <div class="ladder">
+      <div class="rung">
+        <div class="who">AI builders <span>DIY, no strategy, no editor</span></div>
+        <div class="rtrack"><div class="rfill r1"></div></div>
+        <div class="price" style="color:var(--signal);">&lt; $1,500</div>
+      </div>
+      <div class="rung">
+        <div class="who">Freelancer <span>template-based build</span></div>
+        <div class="rtrack"><div class="rfill r2"></div></div>
+        <div class="price">$1.5k – $8k</div>
+      </div>
+      <div class="rung">
+        <div class="who">Boutique agency <span>custom design + SEO</span></div>
+        <div class="rtrack"><div class="rfill r3"></div></div>
+        <div class="price">$8k – $15k</div>
+      </div>
+      <div class="rung us">
+        <div class="who">Premium / strategy-led <span>custom theme, integration, training — our tier</span></div>
+        <div class="rtrack"><div class="rfill r4">HOLDING &amp; COMMANDING 20–50% AI-SERVICE PREMIUMS</div></div>
+        <div class="price">$25k – $100k+</div>
+      </div>
+    </div>
+    <p class="ladder-note">AI compressed build <i>time</i> ~30%, not premium-tier <i>price</i> — good agencies reinvest the hours in strategy and quality. Compression is real only <b>below $10k</b>. The trap is the middle: too pricey to beat AI builders, not differentiated enough to justify premium.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="secline">
+      <span class="mark">04</span>
+      <h2>The retainer tide — and why we're different</h2>
+    </div>
+    <div class="tide">
+      <div class="tidechart">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--steel);margin-bottom:14px;">Agencies running retainer-primary models</div>
+        <div class="row"><span class="yr">2023</span><div class="ttrack"><div class="tfill y23">64%</div></div></div>
+        <div class="row"><span class="yr">2026</span><div class="ttrack"><div class="tfill y26">78%</div></div></div>
+        <div style="font-size:13px;color:var(--steel);margin-top:8px;">The industry is using cheap AI builds as bait to lock clients into management retainers.</div>
+      </div>
+      <div class="callout">
+        <div class="co-k">Our position</div>
+        <p>Nearly 8 in 10 agencies now sell dependency. We sell ownership. <em>That contrast has never been easier to market</em> — and it's worth more as lock-in becomes the default.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="breeze">
+  <div class="co-k">The HubSpot insight</div>
+  <h3>Breeze can only build as well as the theme underneath it. <span>A great theme makes the client's AI better.</span></h3>
+  <p>HubSpot's AI generates pages using the customer's existing theme templates — it can't invent modules or fix a badly-built foundation. HubSpot is commoditizing page generation, not theme architecture. Our custom themes become the thing that makes every AI tool the client touches work better. That's the moat.</p>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <div class="secline">
+      <span class="mark">05</span>
+      <h2>The recommended play</h2>
+    </div>
+    <div class="stages">
+      <div class="stage">
+        <div class="st-k">Stage 1 · Now – 3 mo</div>
+        <h3>Absorb AI. Hold price.</h3>
+        <ul>
+          <li>AI-accelerated builds internally — <b>reinvest saved hours</b> into strategy, CRO, QA, training</li>
+          <li><b>No discounts.</b> Same price, more value</li>
+          <li>Sharpen "you own it, no lock-in" against the 78% retainer tide</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="st-k">Stage 2 · 3 – 9 mo</div>
+        <h3>Two new product lines</h3>
+        <ul>
+          <li><b>Vibe-Code Safe training</b> — teach clients to use AI on our foundations (~$5k–$25k, mirrors Website Mastery)</li>
+          <li><b>Rescue / Productionize</b> — audit + harden vibe-coded sites, hook up HubSpot. Under-served niche, market rates £999–$50k</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="st-k">Stage 3 · 9 – 24 mo</div>
+        <h3>The hybrid tier</h3>
+        <ul>
+          <li><b>We build the foundation. Clients vibe code on top.</b></li>
+          <li>Premium pricing on architecture; AI self-service for campaign pages</li>
+          <li>Turns HubSpot's AI roadmap into an asset, not a threat</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="secline">
+      <span class="mark">06</span>
+      <h2>Watch items</h2>
+    </div>
+    <div class="risks">
+      <div class="risk">
+        <div class="rk">Risk · Stuck in the middle</div>
+        <p>If we're seen as "expensive websites" instead of strategy + integration + training, we lose both directions. <b>Positioning is the whole game.</b></p>
+      </div>
+      <div class="risk">
+        <div class="rk">Trigger · AI quality closes</div>
+        <p>AI-builder sites pass Core Web Vitals only <b>29%</b> of the time today (vs 61% hand-coded). If that climbs past ~50%, accelerate the hybrid tier.</p>
+      </div>
+      <div class="risk">
+        <div class="rk">Trigger · Demand signal</div>
+        <p>If "hook my vibe-coded site to HubSpot" inbounds keep coming, <b>scale Rescue into a named, fixed-tier offer</b> fast — before someone else does.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>SOURCES: Stack Overflow Developer Survey 2025 (49k+ respondents) · Veracode GenAI Code Security Report 2025 + 2026 re-test · VIBEVULNS audit of 200 repos · Clutch 2026 Small Business Website Survey (n=406) · Promethean Research Digital Agency Report · Digital Agency Network / Swydo 2026 pricing surveys · HubSpot Breeze documentation. FULL DETAIL &amp; CAVEATS IN THE COMPANION RESEARCH BRIEF. Figures marked "~" are triangulated; vibe-coding stat pages vary widely in quality — low-confidence numbers excluded.</p>
+  </div>
+</footer>
+
+</body>
+</html>
